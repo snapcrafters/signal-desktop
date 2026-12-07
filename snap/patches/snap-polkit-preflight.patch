@@ -1,6 +1,6 @@
 --- a/ts/util/os/promptOSAuthMain.main.ts
 +++ b/ts/util/os/promptOSAuthMain.main.ts
-@@ -147,12 +147,17 @@
+@@ -150,14 +150,19 @@
    }
 
 +  // Probe with CheckAuthorization without prompting. Snap's polkit interface
@@ -12,16 +12,19 @@
 -    actionCommand = 'pkaction --action-id org.signalapp.enable-backups';
 +    actionCommand =
 +      'pkcheck --process $$ --action-id org.signalapp.enable-backups';
-   } else if (reason === 'view-aep') {
--    actionCommand = 'pkaction --action-id org.signalapp.view-aep';
-+    actionCommand = 'pkcheck --process $$ --action-id org.signalapp.view-aep';
+   } else if (reason === 'link-device') {
+-    actionCommand = 'pkaction --action-id org.signalapp.link-device';
++    actionCommand = 'pkcheck --process $$ --action-id org.signalapp.link-device';
    } else if (reason === 'plaintext-export') {
 -    actionCommand = 'pkaction --action-id org.signalapp.plaintext-export';
 +    actionCommand =
 +      'pkcheck --process $$ --action-id org.signalapp.plaintext-export';
+   } else if (reason === 'view-aep') {
+-    actionCommand = 'pkaction --action-id org.signalapp.view-aep';
++    actionCommand = 'pkcheck --process $$ --action-id org.signalapp.view-aep';
    } else {
      throw missingCaseError(reason);
-@@ -161,5 +166,8 @@
+@@ -166,5 +171,8 @@
    const isActionRegistered = await new Promise<boolean>((resolve, _reject) => {
      exec(actionCommand).on('exit', code => {
 -      resolve(code === 0);
