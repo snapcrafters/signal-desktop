@@ -124,7 +124,7 @@ parts:
       craftctl default
       # Use the populated, localized policies from the packaged release.
       install -d "${CRAFT_PRIME}/meta/polkit"
-      for action in enable-backups view-aep plaintext-export; do
+      for action in enable-backups link-device view-aep plaintext-export; do
         install -m 0644 \
           "${CRAFT_PRIME}/opt/Signal/resources/org.signalapp.${action}.policy" \
           "${CRAFT_PRIME}/meta/polkit/polkit-org-signalapp.org.signalapp.${action}.policy"
